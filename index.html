@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulau Sabira – Digital Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#0b1a2a;--fg:#0f172a;--text:#0b0f14;--muted:#64748b;--primary:#0ea5e9;--accent:#22c55e;--card:#ffffff;--border:#e2e8f0}
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:linear-gradient(180deg,#06101d, var(--bg) 30%, #0e223a 100%) fixed}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:24px}
+    .nav{position:sticky;top:0;background:rgba(255,255,255,.12);backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid rgba(255,255,255,.12);z-index:20}
+    .nav-inner{display:flex;align-items:center;gap:20px;justify-content:space-between;padding:14px 24px}
+    .brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:700}
+    .brand-badge{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#22d3ee,#60a5fa);display:grid;place-items:center;color:#00122b;font-weight:800}
+    .menu{display:flex;gap:16px}
+    .menu a{color:#e2e8f0;padding:10px 12px;border-radius:8px}
+    .menu a.active{background:rgba(255,255,255,.14);color:#fff}
+    .home-pill{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:#fff;color:#0b0f14;border:1px solid var(--border)}
+    .hero{position:relative;padding:80px 24px 80px;color:#fff;min-height:600px;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25)),url('assets/sabira-hero.jpg.jpeg') center top/130% auto no-repeat}
+    .hero .wrap{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+    .headline{font-size:34px;line-height:1.2;margin:0 0 12px;font-weight:800}
+    .sub{color:#cbd5e1}
+    .cta{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid rgba(255,255,255,.22);border-radius:10px;color:#fff;transition:.2s;background:rgba(255,255,255,.08)}
+    .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.16)}
+    .btn.primary{border-color:transparent;background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#00223f}
+    .btn.jb{border-color:transparent;background:linear-gradient(135deg,#f59e0b,#fde047);color:#2a1b00;font-weight:700}
+    .btn.admin1{background:linear-gradient(135deg,#3b82f6,#22d3ee);color:#001b36}
+    .btn.admin2{background:linear-gradient(135deg,#16a34a,#22c55e);color:#001b1b}
+    .tiny-note{font-size:12px;color:#b6c4d6;margin-top:8px}
+    .section{background:var(--card);border-radius:18px;box-shadow:0 10px 24px rgba(2,12,24,.35);margin:28px 24px;padding:28px}
+    .section h2{margin:0 0 12px;font-size:22px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .card{border:1px solid var(--border);border-radius:14px;padding:16px}
+    .price{font-weight:700;color:#0f766e}
+    .muted{color:var(--muted)}
+    .list{display:grid;gap:8px}
+    .list .row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+    .qty{width:64px}
+    .actions{display:flex;gap:8px}
+    .wabox{display:flex;flex-direction:column;gap:12px}
+    .wabox input, .wabox select{padding:12px 14px;border:0;border-bottom:1px solid var(--border);border-radius:8px;background:transparent}
+    .wabox .btn{width:100%;justify-content:center}
+    .cart{display:flex;flex-direction:column;gap:8px}
+    .cart .line{display:flex;justify-content:space-between}
+    .total{font-weight:800}
+    .footer{color:#94a3b8;text-align:center;padding:24px}
+    @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+    .serif{font-family:'Merriweather', serif}
+    .timeline{position:relative;padding-left:28px;display:grid;gap:14px}
+    .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:#e2e8f0}
+    .t-item{display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:start}
+    .timeline-h{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding-bottom:8px}
+    .t-card{border:1px solid var(--border);border-radius:12px;padding:12px;background:#fff}
+    .t-year{font-weight:800;color:#0ea5e9}
+    .t-dot{position:absolute;left:6px;width:10px;height:10px;background:#0ea5e9;border-radius:50%}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media (max-width:1000px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+    .stat{border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;gap:10px;align-items:flex-start}
+    .stat .ico{font-size:22px}
+    .fact-area{background:#f8fbff;border:1px solid #dbeafe;border-radius:14px;padding:16px}
+    .fact-grid{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:8px}
+    .fact{border:1px solid var(--border);border-radius:12px;padding:14px;background:#fff;min-width:240px;flex:1 1 240px}
+    .fact h4{margin:0 0 6px;font-size:16px}
+    @media (max-width:700px){.t-item{grid-template-columns:80px 1fr}.stats-grid{grid-template-columns:1fr}}
+    .quick-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .quick-card{border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;background:#fff}
+    .quick-card .ico{font-size:22px}
+    .quick-card .title{font-weight:700}
+    .quick-card .desc{color:var(--muted);font-size:13px}
+    @media (max-width:900px){.quick-grid{grid-template-columns:repeat(2,1fr)}}
+    .quick-hero{position:absolute;left:50%;transform:translateX(-50%);bottom:-24px;width:min(980px,calc(100% - 48px));background:rgba(255,255,255,.88);backdrop-filter:saturate(160%) blur(6px);border:1px solid var(--border);border-radius:14px;padding:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;color:var(--text)}
+    .quick-hero .item{display:flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:12px;background:#fff;padding:8px 12px;color:var(--text);font-weight:600}
+    .quick-hero .ico{font-size:18px}
+    @media (max-width:900px){.quick-hero{grid-template-columns:repeat(2,1fr);bottom:-32px}}
+    .activity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+    .activity-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(2,12,24,.12)}
+    .activity-card img{width:100%;height:160px;object-fit:cover}
+    .activity-card .meta{padding:12px}
+    .activity-card .title{font-weight:700;margin-bottom:4px}
+    .activity-card .desc{color:var(--muted);font-size:13px}
+    .activity-card .price{margin-top:8px}
+    @media (max-width:900px){.activity-grid{grid-template-columns:1fr}}
+    .umkm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .umkm-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 6px 16px rgba(2,12,24,.12);display:flex;flex-direction:column}
+    .umkm-card img{width:100%;height:140px;object-fit:cover}
+    .umkm-card .meta{padding:12px;display:flex;flex-direction:column;gap:6px}
+    .umkm-card .title{font-weight:700}
+    .umkm-card .price{margin-top:2px}
+    .umkm-card .actions{display:flex;gap:8px;align-items:center;margin-top:8px}
+    .umkm-card .qty{width:64px;padding:6px 8px;border-radius:8px;background:#111;color:#fff;border:1px solid #cbd5e1}
+    @media (max-width:900px){.umkm-grid{grid-template-columns:1fr}}
+    .badge{display:inline-block;padding:4px 8px;border-radius:999px;background:linear-gradient(135deg,#22c55e,#10b981);color:#fff;font-size:12px;margin-left:8px}
+    .cart-header{display:flex;align-items:center;gap:8px;justify-content:space-between}
+    .cart-ico{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#111;color:#fff}
+    .icon-btn{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;border:none;cursor:pointer}
+    .subnav{display:flex;gap:8px;margin:10px 0 18px}
+    .subnav a{padding:8px 12px;border:1px solid var(--border);border-radius:999px;background:#fff;color:var(--text)}
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="nav-inner container">
+      <div class="brand"><div class="brand-badge">PS</div><div>Pulau Sabira</div></div>
+      <div class="menu">
+        <a href="#home" data-route="home" class="active">Home</a>
+        <a href="#rekreasi" data-route="rekreasi">Rekreasi</a>
+        <a href="#marketplace" data-route="marketplace">Marketplace</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1 class="headline">Pulau Sabira: Pesona Penjaga Utara Jakarta.</h1>
+        <div class="sub">Jelajahi sejarah, rencanakan aktivitas laut, dan belanja olahan hasil laut dari UMKM lokal — semuanya terhubung dalam satu hub.</div>
+        <div class="cta">
+          <a class="btn" href="#rekreasi">Jelajahi Pulau</a>
+          <a class="btn jb" href="https://play.google.com/store/apps/details?id=com.kapal.tiket&pcampaignid=web_share" target="_blank" rel="noopener">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="margin-right:8px"><path fill="#000" d="M3 5l9.5 7L3 19V5zm10.6 7.9L5 22l15-8-6.4-1.1zM5 2l15 8-6.4 1.1L5 2z"/></svg>
+            Cek Jadwal Kapal
+          </a>
+        </div>
+        <div class="tiny-note">Pembelian tiket resmi via aplikasi JaketBoat, aplikasi pemesanan tiket pelabuhan.</div>
+        <div class="quick-hero">
+          <a class="item" href="https://play.google.com/store/apps/details?id=com.kapal.tiket&pcampaignid=web_share" target="_blank" rel="noopener"><div class="ico">🚢</div><div>Jadwal Kapal</div></a>
+          <a class="item" id="quick-homestay" href="#"><div class="ico">🛏️</div><div>Cari Homestay</div></a>
+          <a class="item" id="quick-oleh" href="#"><div class="ico">🛒</div><div>Oleh‑Oleh Sabira</div></a>
+          <a class="item" href="https://www.google.com/maps/search/?api=1&query=Pulau+Sabira" target="_blank" rel="noopener"><div class="ico">📍</div><div>Lokasi Pulau</div></a>
+
+        </div>
+      </div>
+      
+      </div>
+    </div>
+  </section>
+
+  
+
+  <main class="container">
+    <div id="view-home" class="section">
+      <h2>Wajah Pulau</h2>
+      <div>
+        <div class="card" id="home-jejak">
+          <h3 class="serif" id="title-jejak">Jejak Sang Penjaga Utara</h3>
+          <div class="timeline-h">
+            <div class="t-card"><div class="t-year">1869 🗼</div><p>Dahulu, pemerintah kolonial Belanda menjuluki pulau ini "Noordwachter" atau Penjaga Utara. Berdiri sejak 1869, mercusuar legendaris setinggi 48 meter ini menjadi pemandu utama jalur pelayaran internasional menuju Jakarta.</p></div>
+            <div class="t-card"><div class="t-year">1970 🏝️</div><p>Kehidupan baru dimulai. Warga dari Pulau Genteng bermigrasi ke Sabira karena laut yang murni dan sumber daya ikan melimpah, menjadi pelabuhan hati bagi para nelayan.</p></div>
+            <div class="t-card"><div class="t-year">Harmoni Nelayan dan Laut 🌊</div><p>Aktivitas perikanan bukan sekadar ekonomi, melainkan nafas kehidupan yang menyatu dengan kearifan lokal Suku Bugis.</p></div>
+            <div class="t-card"><div class="t-year">2022 📜</div><p>Tonggak baru: penetapan status kepemilikan resmi oleh Pemerintah Kabupaten. Sabira siap menyongsong masa depan sebagai destinasi sejarah dan ekonomi kreatif berkelanjutan.</p></div>
+          </div>
+        </div>
+        <div class="card" id="home-sensus">
+          <h3 id="title-sensus">Sabira dalam Angka (2022)</h3>
+          <div class="muted">Mengenal lebih dekat masyarakat Sang Penjaga Utara.</div>
+          <div class="stats-grid" style="margin-top:10px">
+            <div class="stat"><div class="ico">👥</div><div><div class="price">596 Jiwa</div><div class="muted">Hunian yang tenang dan asri</div></div></div>
+            <div class="stat"><div class="ico">🏠</div><div><div class="price">783 KK</div><div class="muted">Bagian dari total wilayah administrasi</div></div></div>
+            <div class="stat"><div class="ico">🗺️</div><div><div class="price">8,82 Hektar</div><div class="muted">Lahan yang lega untuk hidup</div></div></div>
+            <div class="stat"><div class="ico">⚖️</div><div><div class="price">289 L & 310 P</div><div class="muted">Komposisi gender yang seimbang</div></div></div>
+          </div>
+          <div class="grid-2" style="margin-top:12px">
+            <div class="card">
+              <div class="stat"><div class="ico">🎓</div><div><div class="price">Mayoritas Lulusan SMA</div><div class="muted">> 1.000 orang menamatkan SMA</div></div></div>
+              <div class="stat" style="margin-top:8px"><div class="ico">🎓</div><div><div class="price">Pendidikan Tinggi</div><div class="muted">233 lulusan Akademi/Diploma</div></div></div>
+              <div style="margin-top:10px" class="muted">SDM yang terpelajar siap menyambut wisatawan dengan pelayanan terbaik dan profesional.</div>
+            </div>
+            <div class="card">
+              <div class="stat"><div class="ico">🏘️</div><div><div class="price">3 RW</div><div class="muted">RW 01, RW 02, RW 03</div></div></div>
+              <div style="margin-top:10px" class="muted">Kehidupan sosial yang tertata rapi dalam 3 wilayah RW yang saling menjaga.</div>
+            </div>
+          </div>
+          <div class="muted" style="margin-top:10px">Sabira lebih luas (8,82 ha) dibanding Pulau Harapan (6,70 ha) dengan penduduk lebih sedikit — lebih lega, tenang, cocok untuk healing.</div>
+        </div>
+        <div class="card fact-area" id="home-fakta">
+          <h3 id="title-fakta">Tahukah Kamu Sisi Unik Sang Penjaga Utara?</h3>
+          <div class="muted">Eksplorasi sisi unik Sabira yang membuatnya istimewa.</div>
+          <div class="fact-grid" style="margin-top:10px">
+            <div class="fact"><div class="ico">🐟</div><h4>Ikan Selar & Bawal: Raja Laut Sabira</h4><div>Bukan sekadar laut, Sabira adalah rumah bagi kelimpahan Ikan Selar dan Bawal. Jangan pulang sebelum mencicipi kelezatan olahan khasnya!</div></div>
+            <div class="fact"><div class="ico">🐢</div><h4>Penyu: Sahabat Sejati Pulau</h4><div>Di sini, manusia dan penyu hidup berdampingan. Sabira menjadi pusat konservasi aktif bagi penyu-penyu cantik di utara Jakarta.</div></div>
+            <div class="fact"><div class="ico">🪸</div><h4>Terumbu Karang: Surga yang Terjaga</h4><div>Salah satu yang terbaik di Kepulauan Seribu! Terumbu karang yang sehat dan alami menanti untuk kamu jelajahi di bawah air.</div></div>
+            <div class="fact"><div class="ico">🗼</div><h4>Mercusuar: Ikon Satu-satunya</h4><div>Hanya ada di sini. Mercusuar bersejarah Noordwachter bukan sekadar penanda, tapi simbol ikonik kebanggaan warga Sabira.</div></div>
+            <div class="fact"><div class="ico">🧭</div><h4>Akses Unik: Pintu Sumatra</h4><div>Fakta menarik! Secara geografis, akses masuk ke perairan Pulau Sabira justru melintasi koordinat jalur Pulau Sumatra.</div></div>
+            <div class="fact"><div class="ico">🧆</div><h4>Budaya Bugis: Jiwa Masyarakat Kami</h4><div>Rasakan kehangatan tradisi Suku Bugis. Mulai dari logat, adat, hingga kuliner, identitas Bugis membuat Sabira begitu unik dan bersahaja.</div></div>
+          </div>
+          <div class="actions" style="margin-top:12px">
+            <a class="btn primary" href="#" id="cta-fakta-admin1">Penasaran? Hubungi Admin Wisata</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-rekreasi" class="section" style="display:none">
+      <h2>Rekreasi & Homestay</h2>
+      <div class="activity-grid">
+        <div class="activity-card">
+          <img src="Snorkeling.jpg" alt="Snorkeling di Pulau Sabira" />
+          <div class="meta">
+            <div class="title">Snorkeling Seru</div>
+            <div class="desc">Jelajahi keindahan terumbu karang yang sehat dan beragam biota laut.</div>
+            <div class="price">Rp 70.000 / orang</div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <img src="Mancing.jpeg" alt="Mancing di Pulau Sabira" />
+          <div class="meta">
+            <div class="title">Mancing Mania</div>
+            <div class="desc">Rasakan sensasi memancing di perairan kaya ikan bersama nelayan lokal.</div>
+            <div class="price">Rp 100.000</div>
+          </div>
+        </div>
+        <div class="activity-card">
+          <img src="Freediving.jpg" alt="Free Diving di Pulau Sabira" />
+          <div class="meta">
+            <div class="title">Free Diving Eksotis</div>
+            <div class="desc">Sejami spot bebas selam terbaik. Tersedia sewa alat lengkap atau perahu.</div>
+            <div class="price">Sewa Alat: Rp 300.000</div>
+            <div class="price">Tanpa Alat: Rp 100.000</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Booking ke Admin 1</h3>
+        <div class="wabox">
+          <select id="aktivitas">
+            <option value="Snorkeling">Snorkeling</option>
+            <option value="Mancing">Mancing</option>
+            <option value="Free Diving (Alat Lengkap)">Free Diving (Alat Lengkap)</option>
+            <option value="Free Diving (Tanpa Alat)">Free Diving (Tanpa Alat)</option>
+          </select>
+          <input type="date" id="tanggal" />
+            <a id="wa-admin1" class="btn admin1" href="#">Hubungi Admin</a>
+        </div>
+        <div class="muted" style="margin-top:10px">Informasi homestay warga tersedia via Admin. Hubungi untuk foto, kapasitas, dan ketersediaan.</div>
+      </div>
+    </div>
+
+    <div id="view-marketplace" class="section" style="display:none">
+      <h2>Marketplace UMKM</h2>
+      <div class="card">
+        <h3>Katalog Produk</h3>
+        <div class="umkm-grid" id="catalog"></div>
+      </div>
+      <div class="card">
+        <h3 class="cart-header">Keranjang & Pesan </h3>
+        <div class="cart" id="cart"></div>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn" id="clear-cart">Bersihkan</button>
+          <a class="btn admin2" id="wa-admin2" href="#">Hubungi Admin</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer">© Pulau Sabira – Digital Hub</div>
+
+  <script>
+    const ADMIN1_PHONE = '6282234208921'
+    const ADMIN2_PHONE = '6281915521912'
+
+    const routes = ['home','rekreasi','marketplace']
+    const menuLinks = document.querySelectorAll('.menu a')
+    const views = {
+      home: document.getElementById('view-home'),
+      rekreasi: document.getElementById('view-rekreasi'),
+      marketplace: document.getElementById('view-marketplace'),
+    }
+    function navigate(route){
+      routes.forEach(r=>{
+        views[r].style.display = r===route ? 'block' : 'none'
+      })
+      menuLinks.forEach(a=>{
+        a.classList.toggle('active', a.dataset.route===route)
+      })
+      if(route==='home') window.scrollTo({top:document.querySelector('.hero').offsetTop,behavior:'smooth'})
+    }
+    function initRoute(){
+      const hash = (location.hash||'#home').replace('#','')
+      navigate(routes.includes(hash)?hash:'home')
+    }
+    window.addEventListener('hashchange', initRoute)
+    initRoute()
+
+    const aktivitasEl = document.getElementById('aktivitas')
+    const tanggalEl = document.getElementById('tanggal')
+    const waAdmin1 = document.getElementById('wa-admin1')
+    function formatDateISOToID(iso){
+      if(!iso) return ''
+      const d = new Date(iso)
+      const f = new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'long',year:'numeric'})
+      return f.format(d)
+    }
+    waAdmin1.addEventListener('click', e=>{
+      e.preventDefault()
+      const akt = aktivitasEl.value
+      const tgl = formatDateISOToID(tanggalEl.value)
+      const text = encodeURIComponent(`Halo Admin, saya mau booking ${akt} untuk ${tgl}.`)
+      const url = `https://wa.me/${ADMIN1_PHONE}?text=${text}`
+      window.open(url,'_blank')
+    })
+
+    const catalogData = [
+      {id:'stik-cumi', name:'Stik Cumi', price:20000, image:'UMKM/Stik Cumi.jpg'},
+      {id:'stik-tenggiri', name:'Stik Tenggiri', price:20000, image:'UMKM/Stik Tenggiri.jpeg'},
+      {id:'bakso-ikan', name:'Bakso Ikan', price:25000, image:'UMKM/Bakso Ikan.jpeg'},
+      {id:'ikan-asin-selar', name:'Ikan Asin Selar', price:25000, image:'UMKM/Ikan Asin Selar.jpeg'},
+      {id:'kerupuk-ikan', name:'Kerupuk Ikan', price:25000, image:'UMKM/Kerupuk Ikan.jpeg'},
+      {id:'abon-ikan', name:'Abon Ikan', price:25000, image:'UMKM/Abon Ikan.jpeg'},
+    ]
+    const catalogEl = document.getElementById('catalog')
+    const cartEl = document.getElementById('cart')
+    const clearBtn = document.getElementById('clear-cart')
+    const waAdmin2 = document.getElementById('wa-admin2')
+    const ctaFaktaAdmin1 = document.getElementById('cta-fakta-admin1')
+    const quickOleh = document.getElementById('quick-oleh')
+    const quickHomestay = document.getElementById('quick-homestay')
+    const cart = new Map()
+    function formatIDR(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)}
+    function renderCatalog(){
+      catalogEl.innerHTML = ''
+      catalogData.forEach(item=>{
+        const card = document.createElement('div')
+        card.className = 'umkm-card'
+        if(item.image){
+          const img = document.createElement('img')
+          img.src = item.image
+          img.alt = item.name
+          card.appendChild(img)
+        }
+        const meta = document.createElement('div')
+        meta.className = 'meta'
+        const title = document.createElement('div')
+        title.className = 'title'
+        title.textContent = item.name
+        const price = document.createElement('div')
+        price.className = 'price'
+        price.textContent = formatIDR(item.price)
+        const actions = document.createElement('div')
+        actions.className = 'actions'
+        const qty = document.createElement('input')
+        qty.type='number'; qty.min='0'; qty.value= cart.get(item.id)?.qty ?? 0; qty.className='qty'
+        const addIco = document.createElement('button')
+        addIco.className='icon-btn'; addIco.innerText='🛒'
+        addIco.title='Tambah 1 ke keranjang'
+        addIco.addEventListener('click',()=>{
+          const cur = cart.get(item.id)?.qty ?? 0
+          const q = cur + 1
+          cart.set(item.id, {item, qty:q})
+          qty.value = q
+          renderCart()
+        })
+        qty.addEventListener('change',()=>{
+          const q = Math.max(0, parseInt(qty.value||'0',10))
+          if(q<=0){ cart.delete(item.id) } else { cart.set(item.id,{item,qty:q}) }
+          renderCart()
+        })
+        actions.append(qty, addIco)
+        meta.append(title, price, actions)
+        card.appendChild(meta)
+        catalogEl.appendChild(card)
+      })
+    }
+    function renderCart(){
+      cartEl.innerHTML = ''
+      let total = 0
+      let count = 0
+      cart.forEach(({item, qty})=>{
+        const line = document.createElement('div')
+        line.className='line'
+        const name = document.createElement('div')
+        name.textContent = `${item.name} (${qty})`
+        const amt = document.createElement('div')
+        const sub = item.price * qty
+        total += sub
+        count += qty
+        amt.textContent = formatIDR(sub)
+        line.append(name, amt)
+        cartEl.append(line)
+      })
+      const totalEl = document.createElement('div')
+      totalEl.className='line total'
+      totalEl.innerHTML = `<div>Total</div><div>${formatIDR(total)}</div>`
+      cartEl.append(totalEl)
+      const countEl = document.getElementById('cart-count')
+      if(countEl) countEl.textContent = String(count)
+    }
+    clearBtn.addEventListener('click',()=>{cart.clear(); renderCart()})
+    waAdmin2.addEventListener('click', e=>{
+      e.preventDefault()
+      const parts = []
+      let total = 0
+      cart.forEach(({item, qty})=>{parts.push(`${item.name} (${qty} x ${Math.round(item.price/1000)}k)`); total += item.price * qty})
+      const msg = parts.length? `Halo Admin, saya mau pesan ${parts.join(', ')}. Total ${formatIDR(total)}.` : 'Halo Admin, saya ingin menanyakan stok produk UMKM.'
+      const url = `https://wa.me/${ADMIN2_PHONE}?text=${encodeURIComponent(msg)}`
+      window.open(url,'_blank')
+    })
+    ctaFaktaAdmin1.addEventListener('click', e=>{
+      e.preventDefault()
+    const text = encodeURIComponent('Halo Admin, saya tertarik melihat langsung sisi unik Sabira. Mohon informasinya ya!')
+      const url = `https://wa.me/${ADMIN1_PHONE}?text=${text}`
+      window.open(url,'_blank')
+    })
+    quickOleh.addEventListener('click', e=>{
+      e.preventDefault()
+      const msg = `Halo Admin, saya mau pesan Stik Cumi (20k).`
+      const url = `https://wa.me/${ADMIN2_PHONE}?text=${encodeURIComponent(msg)}`
+      window.open(url,'_blank')
+    })
+    quickHomestay.addEventListener('click', e=>{
+      e.preventDefault()
+      const msg = 'Halo Admin, saya ingin cari homestay. Mohon info ketersediaan dan harga.'
+      const url = `https://wa.me/${ADMIN1_PHONE}?text=${encodeURIComponent(msg)}`
+      window.open(url,'_blank')
+    })
+    renderCatalog(); renderCart()
+  </script>
+</body>
+</html>
